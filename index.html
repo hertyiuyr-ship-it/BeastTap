@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#090711">
+  <title>BeastTap</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">B</div>
+        <div><div class="brand-name">BEAST<span>TAP</span></div><div class="brand-sub">TAP. EARN. BECOME A BEAST.</div></div>
+      </div>
+      <div class="profile-pill"><span class="online-dot"></span><span id="username">PLAYER</span></div>
+    </header>
+
+    <main>
+      <section class="balance-card">
+        <div class="eyebrow">YOUR BEAST POINTS</div>
+        <div class="balance-line"><span class="coin-icon">B</span><strong id="balance">0</strong></div>
+        <div class="balance-note">Игровые очки · не криптовалюта</div>
+      </section>
+
+      <section class="beast-stage" id="beast-stage">
+        <div class="stage-glow"></div>
+        <div class="level-pill"> <span class="spark">✦</span> LEVEL <b id="level">1</b></div>
+        <button class="beast-button" id="tapButton" aria-label="Нажать на Beast">
+          <div class="beast-aura"></div>
+          <div class="beast-orb">
+            <div class="horn horn-left"></div><div class="horn horn-right"></div>
+            <div class="beast-face">
+              <div class="brow brow-left"></div><div class="brow brow-right"></div>
+              <div class="eye eye-left"><i></i></div><div class="eye eye-right"><i></i></div>
+              <div class="snout"></div><div class="mouth"><i></i><i></i><i></i></div>
+            </div>
+          </div>
+        </button>
+        <div class="tap-hint">TAP THE BEAST</div>
+        <div class="energy-wrap">
+          <div class="energy-label"><span>⚡ ЭНЕРГИЯ</span><b><span id="energy">1000</span> / 1000</b></div>
+          <div class="energy-track"><div class="energy-fill" id="energyFill"></div></div>
+          <div class="energy-foot">Восстановление: 1 единица каждые 3 секунды</div>
+        </div>
+      </section>
+
+      <section class="daily-card" id="daily-card">
+        <div class="daily-icon">🎁</div>
+        <div class="daily-copy"><b>Ежедневный бонус</b><span id="dailyStatus">Забери награду за вход</span></div>
+        <button class="claim-button" id="dailyButton">ЗАБРАТЬ</button>
+      </section>
+
+      <nav class="bottom-nav">
+        <button class="nav-item active" data-tab="game"><span>◉</span>Игра</button>
+        <button class="nav-item" data-tab="tasks"><span>✓</span>Задания</button>
+        <button class="nav-item" data-tab="boost"><span>⚡</span>Улучшения</button>
+        <button class="nav-item" data-tab="leaders"><span>♛</span>Рейтинг</button>
+      </nav>
+
+      <section class="tab-panel" id="tasksPanel" hidden>
+        <div class="panel-heading"><div><div class="eyebrow">BEAST MISSIONS</div><h2>Задания</h2></div><span class="panel-tag">DEMO</span></div>
+        <div class="task-row"><div class="task-icon">🔥</div><div class="task-info"><b>Сделать 100 нажатий</b><span>Награда: 250 очков</span><div class="mini-progress"><i id="tapProgress"></i></div></div><button id="taskTapButton" class="small-claim">ЗАБРАТЬ</button></div>
+        <div class="task-row"><div class="task-icon">🎁</div><div class="task-info"><b>Забрать ежедневный бонус</b><span>Награда: 250 очков</span></div><button id="taskDailyButton" class="small-claim">ЗАБРАТЬ</button></div>
+        <p class="muted small">Задания пока демонстрационные. Позже подключим серверную проверку.</p>
+      </section>
+
+      <section class="tab-panel" id="boostPanel" hidden>
+        <div class="panel-heading"><div><div class="eyebrow">POWER UP</div><h2>Улучшения</h2></div><span class="panel-tag">DEMO</span></div>
+        <div class="boost-row"><div class="boost-icon">👆</div><div class="task-info"><b>Сила нажатия</b><span>+1 очко за тап · Цена: <span id="tapUpgradeCost">500</span></span></div><button class="small-claim" id="buyTap">КУПИТЬ</button></div>
+        <div class="boost-row"><div class="boost-icon">⚡</div><div class="task-info"><b>Запас энергии</b><span>+100 к максимуму · Цена: <span id="energyUpgradeCost">750</span></span></div><button class="small-claim" id="buyEnergy">КУПИТЬ</button></div>
+        <p class="muted small">Покупки списывают только тестовые игровые очки.</p>
+      </section>
+
+      <section class="tab-panel" id="leadersPanel" hidden>
+        <div class="panel-heading"><div><div class="eyebrow">TOP BEASTS</div><h2>Рейтинг</h2></div><span class="panel-tag">LOCAL DEMO</span></div>
+        <div class="leader-row"><span class="rank">1</span><span class="avatar">👾</span><b>BeastKing</b><strong>125 400</strong></div>
+        <div class="leader-row"><span class="rank">2</span><span class="avatar">🐺</span><b>TapMaster</b><strong>98 250</strong></div>
+        <div class="leader-row"><span class="rank">3</span><span class="avatar">👹</span><b>NeonBeast</b><strong>76 800</strong></div>
+        <div class="leader-row you"><span class="rank">—</span><span class="avatar">💜</span><b id="leaderName">Ты</b><strong id="leaderBalance">0</strong></div>
+        <p class="muted small">Это пример рейтинга. Общий рейтинг появится после подключения backend.</p>
+      </section>
+    </main>
+    <div class="toast" id="toast" role="status"></div>
+    <footer>BEASTTAP <span>•</span> EARLY ACCESS PROTOTYPE</footer>
+  </div>
+  <script src="js/app.js"></script>
+</body>
+</html>
