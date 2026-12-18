@@ -51,7 +51,64 @@
     $("leaderBalance").textContent = number(state.balance);
     save();
   }
-  function tap() {
+ let tapRequestInProgress = false;
+
+async function tap() {
+  if (tapRequestInProgress) return;
+
+  if (!tg?.initData) {
+    toast("Открой игру через Telegram");
+    return;
+  }
+
+  recoverEnergy();
+
+  if (state.energy <= 0) {
+    toast("Энергия закончилась. Немного подожди!");
+    render();
+    return;
+  }
+
+  tapRequestInProgress = true;
+
+  try {
+    const response = await fetch(
+      "https://ngfzbrjdxdaywkzyczpy.supabase.co/functions/v1/super-function",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": "sb_publishable_h9CWrhFllGgg5McImin1wA_0LepaUC5",
+          "Authorization": "Bearer sb_publishable_h9CWrhFllGgg5McImin1wA_0LepaUC5",
+          "x-telegram-init-data": tg.initData
+        },
+        body: JSON.stringify({})
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.error || "Ошибка сервера");
+    }
+
+    state.balance = Number(result.score);
+    state.energy -= 1;
+    state.taps += 1;
+    state.lastEnergyAt = Date.now();
+
+    render();
+
+    if (tg?.HapticFeedback) {
+      tg.HapticFeedback.impactOccurred("light");
+    }
+  } catch (error) {
+    console.error(error);
+    toast("Ошибка соединения с сервером");
+  } finally {
+    tapRequestInProgress = false;
+  }
+} {
     recoverEnergy();
     if (state.energy <= 0) { toast("Энергия закончилась. Немного подожди!"); render(); return; }
     state.energy -= 1;
