@@ -25,6 +25,23 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => $("toast").classList.remove("show"), 1800);
   };
+
+  function showTapReward(amount) {
+    if (!Number.isFinite(amount) || amount <= 0) return;
+    const stage = $("beast-stage");
+    const reward = document.createElement("span");
+    reward.className = "tap-float";
+    reward.textContent = `+${number(amount)}`;
+    reward.style.setProperty("--drift", `${Math.round(Math.random() * 90 - 45)}px`);
+    reward.style.left = `${50 + (Math.random() * 24 - 12)}%`;
+    stage.appendChild(reward);
+    const button = $("tapButton");
+    button.classList.remove("tap-hit");
+    void button.offsetWidth;
+    button.classList.add("tap-hit");
+    reward.addEventListener("animationend", () => reward.remove(), { once: true });
+    setTimeout(() => { button.classList.remove("tap-hit"); }, 220);
+  }
   function recoverEnergy() {
     const now = Date.now();
     const gained = Math.floor((now - state.lastEnergyAt) / 3000);
@@ -95,12 +112,15 @@ async function tap() {
       throw new Error(result.error || "Ошибка сервера");
     }
 
+    const previousBalance = Number(state.balance) || 0;
     state.balance = Number(result.score);
+    const earned = state.balance - previousBalance;
     state.energy -= 1;
     state.taps += 1;
     state.lastEnergyAt = Date.now();
 
     render();
+    showTapReward(earned);
 
     if (tg?.HapticFeedback) {
       tg.HapticFeedback.impactOccurred("light");
