@@ -10,7 +10,10 @@
   const STORE_KEY = "beasttap_demo_v1";
   const defaults = { balance: 0, energy: 1000, maxEnergy: 1000, tapPower: 1, tapUpgradeCost: 500, energyUpgradeCost: 750, taps: 0, lastEnergyAt: Date.now(), lastDaily: "", dailyClaimed: false, tapTaskClaimed: false, dailyTaskClaimed: false };
   let state = { ...defaults };
+  
+  
   try { state = { ...defaults, ...JSON.parse(localStorage.getItem(STORE_KEY) || "{}") }; } catch (_) {}
+  console.log("BALANCE AFTER LOAD:", state.balance);
   let toastTimer;
 
   const todayKey = () => new Date().toISOString().slice(0, 10);
