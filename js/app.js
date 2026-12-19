@@ -108,16 +108,8 @@ async function tap() {
   } finally {
     tapRequestInProgress = false;
   }
-} {
-    recoverEnergy();
-    if (state.energy <= 0) { toast("Энергия закончилась. Немного подожди!"); render(); return; }
-    state.energy -= 1;
-    state.balance += state.tapPower;
-    state.taps += 1;
-    state.lastEnergyAt = Date.now();
-    render();
-    if (tg?.HapticFeedback) tg.HapticFeedback.impactOccurred("light");
-  }
+}
+   
   $("tapButton").addEventListener("pointerdown", e => { e.preventDefault(); tap(); });
   $("dailyButton").addEventListener("click", () => {
     if (state.lastDaily === todayKey()) return;
