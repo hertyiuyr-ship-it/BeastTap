@@ -31,3 +31,20 @@ button{font:inherit;color:inherit}
 .tab-panel{margin-top:20px;padding:17px;border-radius:20px;background:rgba(8,6,13,.95);border:1px solid #a93cff55;min-height:250px}.panel-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.panel-heading h2{margin:5px 0 0;font-size:22px}.panel-tag{font-size:8px;color:#e3b8ff;border:1px solid #a93cff;padding:6px 8px;border-radius:20px}.task-row,.boost-row,.leader-row{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #ffffff18;font-size:11px}.task-icon,.boost-icon,.avatar{width:38px;height:38px;display:grid;place-items:center;background:#29143a;border-radius:12px;font-size:19px}.task-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}.task-info b{font-size:11px}.task-info span{font-size:9px;color:#b8adbf}.mini-progress{height:4px;background:#ffffff20;border-radius:5px;margin-top:4px;overflow:hidden}.mini-progress i{display:block;width:0;height:100%;background:#d32aff}.leader-row .rank{width:17px;color:#ffd34c;font-weight:900}.leader-row b{flex:1}.leader-row.you{background:#a000ff1c;padding:10px;border-radius:10px}.muted{color:#aaa4b4}.small{font-size:9px;line-height:1.5}.toast{position:fixed;z-index:12;bottom:115px;left:50%;transform:translate(-50%,12px);background:#fff0b8;color:#281500;border-radius:30px;padding:10px 16px;font-size:11px;font-weight:900;opacity:0;pointer-events:none;transition:.2s;white-space:nowrap;box-shadow:0 8px 30px #000a}.toast.show{opacity:1;transform:translate(-50%,0)}footer{text-align:center;color:#aaa4b4;font-size:9px;letter-spacing:1px;margin:15px 0 4px}
 [hidden]{display:none!important}
 @media(max-height:740px){.beast-stage{height:52vh;min-height:330px}.balance-card{min-height:88px}.balance-coin{width:56px;height:56px;font-size:34px}.energy-wrap{min-height:90px}}
+.beast-art {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.beast-button {
+  z-index: 2;
+}
+
+.tap-hint {
+  z-index: 3;
+}
