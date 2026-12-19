@@ -114,11 +114,42 @@ async function tap() {
 }
    
   $("tapButton").addEventListener("pointerdown", e => { e.preventDefault(); tap(); });
-  $("dailyButton").addEventListener("click", () => {
-    if (state.lastDaily === todayKey()) return;
-    state.balance += 500; state.lastDaily = todayKey(); state.dailyTaskClaimed = false;
-    toast("+500 очков! Ежедневный бонус получен."); render();
-  });
+  $("dailyButton").addEventListener("click", async () => {
+  if (!tg?.initData) {
+    toast("Открой игру через Telegram");
+    return;
+  }
+
+  try {
+    const response = await fetch(
+      "https://ngfzbrjdxdaywkzyczpy.supabase.co/functions/v1/super-function",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": "sb_publishable_h9CWrhFllGgg5McImin1wA_0LepaUC5",
+          "Authorization": "Bearer sb_publishable_h9CWrhFllGgg5McImin1wA_0LepaUC5",
+          "x-telegram-init-data": tg.initData
+        },
+        body: JSON.stringify({ action: "claim_daily" })
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.error || "Ошибка сервера");
+    }
+
+    state.balance = Number(result.score);
+    state.lastDaily = todayKey();
+    toast("+500 очков! Бонус получен.");
+    render();
+  } catch (error) {
+    console.error(error);
+    toast(error.message);
+  }
+});
   $("taskTapButton").addEventListener("click", () => {
     if (state.taps < 100 || state.tapTaskClaimed) return;
     state.balance += 250; state.tapTaskClaimed = true; toast("+250 очков за задание!"); render();
