@@ -3,46 +3,36 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-  <meta name="theme-color" content="#050308">
+  <meta name="theme-color" content="#050505">
   <title>BeastTap</title>
   <link rel="stylesheet" href="./css/style.css">
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
   <div class="app-shell">
-    <header class="topbar">
-      <div class="brand">
-        <div class="brand-mark">🐺</div>
-        <div class="brand-name">Beast<span>Tap</span></div>
-      </div>
-      <div class="profile-pill"><span class="online-dot"></span><span id="username">PLAYER</span></div>
-    </header>
-
-    <main>
-      <section class="balance-card">
-        <div class="balance-coin">?</div>
-        <div class="balance-copy">
-          <div class="eyebrow">BALANCE</div>
-          <div class="balance-line"><strong id="balance">0</strong><span class="mini-coin">?</span></div>
-          <div class="balance-note">BEAST POINTS</div>
+    <main class="game-screen">
+      <section class="balance-area">
+        <div class="balance-line">
+          <span class="balance-mark">?</span>
+          <strong id="balance">0</strong>
         </div>
-        <div class="level-box"><b>⌃ Lv. <span id="level">1</span></b><i></i></div>
+        <div class="league-line">Лига: <b>Золото</b> · до «Платина» <span id="leagueTarget">189 290</span></div>
+        <div class="league-track"><i id="leagueFill"></i></div>
       </section>
 
-      <section class="beast-stage" id="beast-stage">
-        <img class="beast-art" src="./assets/beast-background.jpg" alt="">
-        <button class="beast-button" id="tapButton" aria-label="Tap the Beast"></button>
-        <div class="tap-hint">TAP THE BEAST</div>
+      <section class="coin-stage" id="beast-stage">
+        <button class="coin-button beast-button" id="tapButton" aria-label="Нажать на монету">
+          <span class="coin-rim"></span>
+          <span class="coin-inner"></span>
+          <span class="coin-question">?</span>
+        </button>
+        <div class="tap-hint">НАЖМИ НА МОНЕТУ</div>
       </section>
 
-      <section class="energy-wrap">
-        <div class="energy-bolt">ϟ</div>
-        <div class="energy-content">
-          <div class="energy-title">ENERGY</div>
-          <div class="energy-label"><b><span id="energy">1000</span> / <span id="energyMax">1000</span></b></div>
-          <div class="energy-track"><div class="energy-fill" id="energyFill"></div></div>
-        </div>
-        <button class="energy-plus" id="energyPlus" aria-label="Energy">ϟ +</button>
+      <section class="energy-area">
+        <div class="energy-icon">⚡</div>
+        <div class="energy-track"><i class="energy-fill" id="energyFill"></i></div>
+        <div class="energy-count"><span id="energy">1000</span>/<span id="energyMax">1000</span></div>
       </section>
 
       <section class="daily-card" id="daily-card">
@@ -52,28 +42,26 @@
       </section>
 
       <nav class="bottom-nav">
-        <button class="nav-item" data-tab="boost"><span>🛒</span>SHOP</button>
-        <button class="nav-item" data-tab="tasks"><span>▣</span>TASKS</button>
-        <button class="nav-item active tap-nav" data-tab="game"><span>☝</span>TAP</button>
-        <button class="nav-item" data-tab="leaders"><span>🏆</span>LEADERBOARD</button>
-        <button class="nav-item" data-tab="leaders"><span>●</span>PROFILE</button>
+        <button class="nav-item" data-tab="boost"><span>🪙</span>Улучшения</button>
+        <button class="nav-item" data-tab="tasks"><span>🚀</span>Задания</button>
+        <button class="nav-item active tap-nav" data-tab="game"><span>🪙</span>Тап</button>
+        <button class="nav-item" data-tab="leaders"><span>👥</span>Друзья</button>
       </nav>
 
       <section class="tab-panel" id="tasksPanel" hidden>
-        <div class="panel-heading"><div><div class="eyebrow">BEAST MISSIONS</div><h2>Задания</h2></div><span class="panel-tag">DEMO</span></div>
+        <div class="panel-heading"><div><div class="eyebrow">BEAST MISSIONS</div><h2>Задания</h2></div></div>
         <div class="task-row"><div class="task-icon">🔥</div><div class="task-info"><b>Сделать 100 нажатий</b><span>Награда: 250 очков</span><div class="mini-progress"><i id="tapProgress"></i></div></div><button id="taskTapButton" class="small-claim">ЗАБРАТЬ</button></div>
         <div class="task-row"><div class="task-icon">🎁</div><div class="task-info"><b>Забрать ежедневный бонус</b><span>Награда: 250 очков</span></div><button id="taskDailyButton" class="small-claim">ЗАБРАТЬ</button></div>
-        <p class="muted small">Задания пока демонстрационные.</p>
       </section>
 
       <section class="tab-panel" id="boostPanel" hidden>
-        <div class="panel-heading"><div><div class="eyebrow">POWER UP</div><h2>Магазин и улучшения</h2></div><span class="panel-tag">DEMO</span></div>
+        <div class="panel-heading"><div><div class="eyebrow">POWER UP</div><h2>Улучшения</h2></div></div>
         <div class="boost-row"><div class="boost-icon">👆</div><div class="task-info"><b>Сила нажатия</b><span>+1 очко за тап · Цена: <span id="tapUpgradeCost">500</span></span></div><button class="small-claim" id="buyTap">КУПИТЬ</button></div>
         <div class="boost-row"><div class="boost-icon">⚡</div><div class="task-info"><b>Запас энергии</b><span>+100 к максимуму · Цена: <span id="energyUpgradeCost">750</span></span></div><button class="small-claim" id="buyEnergy">КУПИТЬ</button></div>
       </section>
 
       <section class="tab-panel" id="leadersPanel" hidden>
-        <div class="panel-heading"><div><div class="eyebrow">TOP BEASTS</div><h2>Рейтинг</h2></div><span class="panel-tag">LOCAL DEMO</span></div>
+        <div class="panel-heading"><div><div class="eyebrow">TOP BEASTS</div><h2>Друзья и рейтинг</h2></div></div>
         <div class="leader-row"><span class="rank">1</span><span class="avatar">👾</span><b>BeastKing</b><strong>125 400</strong></div>
         <div class="leader-row"><span class="rank">2</span><span class="avatar">🐺</span><b>TapMaster</b><strong>98 250</strong></div>
         <div class="leader-row"><span class="rank">3</span><span class="avatar">👹</span><b>NeonBeast</b><strong>76 800</strong></div>
@@ -81,8 +69,7 @@
       </section>
     </main>
     <div class="toast" id="toast" role="status"></div>
-    <footer>@BeastTapGame_Bot</footer>
   </div>
-  <script src="js/app.js"></script>
+  <script src="./js/app.js"></script>
 </body>
 </html>
